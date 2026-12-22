@@ -1,5 +1,30 @@
 [
-  {"id":"awal-1","judul":"Pembangunan Jalan","tanggal":"","isi":"Perbaikan infrastruktur desa.","foto":""},
-  {"id":"awal-2","judul":"Gotong Royong","tanggal":"","isi":"Kegiatan masyarakat desa.","foto":""},
-  {"id":"awal-3","judul":"Musyawarah Desa","tanggal":"","isi":"Perencanaan pembangunan.","foto":""}
+  {
+    "id": "1797912626269",
+    "judul": "Kegiatan Donor Darah",
+    "tanggal": "2026-12-16",
+    "isi": "Bojongmekar – Palang Merah Indonesia (PMI) Kabupaten Bandung Barat melaksanakan kegiatan donor darah di Desa Bojongmekar, Kecamatan Cipeundeuy, pada Rabu, 16 Desember 2026. Kegiatan kemanusiaan ini bertujuan membantu memenuhi kebutuhan stok darah sekaligus menumbuhkan kepedulian sosial di tengah masyarakat.\n\nWarga yang hadir mengikuti rangkaian kegiatan mulai dari pendaftaran hingga pemeriksaan kesehatan. Pemeriksaan tersebut dilakukan untuk memastikan setiap calon pendonor memenuhi syarat sebelum darahnya diambil oleh petugas.\n\nDarah yang terkumpul selanjutnya akan dikelola oleh PMI untuk membantu pasien yang membutuhkan transfusi. Melalui kegiatan ini, masyarakat dapat berperan langsung dalam menolong sesama.\n\nPemerintah Desa Bojongmekar mengucapkan terima kasih kepada PMI Kabupaten Bandung Barat serta seluruh warga yang telah berpartisipasi. Diharapkan kegiatan donor darah dapat terus dilaksanakan secara berkala dan diikuti oleh lebih banyak masyarakat.\n\nSetetes darah Anda, harapan bagi sesama.",
+    "foto": "berita/1797912626269-1797912626269.jpg"
+  },
+  {
+    "id": "awal-1",
+    "judul": "Pembangunan Jalan",
+    "tanggal": "",
+    "isi": "Perbaikan infrastruktur desa.",
+    "foto": ""
+  },
+  {
+    "id": "awal-2",
+    "judul": "Gotong Royong",
+    "tanggal": "",
+    "isi": "Kegiatan masyarakat desa.",
+    "foto": ""
+  },
+  {
+    "id": "awal-3",
+    "judul": "Musyawarah Desa",
+    "tanggal": "",
+    "isi": "Perencanaan pembangunan.",
+    "foto": ""
+  }
 ]
