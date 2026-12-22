@@ -1,0 +1,26 @@
+[
+  {
+    "id": "p1",
+    "judul": "Pertanian",
+    "isi": "Sektor utama masyarakat.",
+    "foto": ""
+  },
+  {
+    "id": "p2",
+    "judul": "Peternakan",
+    "isi": "Domba, sapi, ayam.",
+    "foto": ""
+  },
+  {
+    "id": "p3",
+    "judul": "UMKM",
+    "isi": "Produk lokal desa.",
+    "foto": ""
+  },
+  {
+    "id": "p4",
+    "judul": "Pariwisata",
+    "isi": "Junghil.",
+    "foto": ""
+  }
+]

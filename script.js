@@ -1,206 +1,96 @@
-// ===============================
-// WEBSITE DESA BOJONGMEKAR
-// script.js
-// ===============================
-
-document.addEventListener("DOMContentLoaded", function () {
-
-    // ==========================
-    // Smooth Scroll
-    // ==========================
-    document.querySelectorAll('nav a').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-
-            if (this.getAttribute("href").startsWith("#")) {
-
-                e.preventDefault();
-
-                const target = document.querySelector(this.getAttribute("href"));
-
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: "smooth"
-                    });
-                }
-
-            }
-
-        });
-    });
-
-    // ==========================
-    // Fade In Animation
-    // ==========================
-
-    const observer = new IntersectionObserver((entries) => {
-
-        entries.forEach(entry => {
-
-            if (entry.isIntersecting) {
-
-                entry.target.classList.add("show");
-
-            }
-
-        });
-
-    }, {
-        threshold: 0.15
-    });
-
-    document.querySelectorAll("section, .card").forEach(el => {
-
-        el.classList.add("fade");
-
-        observer.observe(el);
-
-    });
-
-
-    // ==========================
-    // Active Menu
-    // ==========================
-
-    const sections = document.querySelectorAll("section");
-
-    const navLinks = document.querySelectorAll("nav a");
-
-    window.addEventListener("scroll", () => {
-
-        let current = "";
-
-        sections.forEach(section => {
-
-            const top = section.offsetTop - 150;
-
-            if (window.scrollY >= top) {
-
-                current = section.getAttribute("id");
-
-            }
-
-        });
-
-        navLinks.forEach(link => {
-
-            link.classList.remove("active");
-
-            if (link.getAttribute("href") == "#" + current) {
-
-                link.classList.add("active");
-
-            }
-
-        });
-
-    });
-
-
-    // ==========================
-    // Back To Top
-    // ==========================
-
-    const btn = document.createElement("button");
-
-    btn.id = "backToTop";
-
-    btn.innerHTML = "↑";
-
-    document.body.appendChild(btn);
-
-    btn.style.display = "none";
-
-    btn.onclick = function () {
-
-        window.scrollTo({
-
-            top: 0,
-
-            behavior: "smooth"
-
-        });
-
-    };
-
-    window.addEventListener("scroll", () => {
-
-        if (window.scrollY > 400) {
-
-            btn.style.display = "block";
-
-        } else {
-
-            btn.style.display = "none";
-
-        }
-
-    });
-
-
-    // ==========================
-    // Navbar Shadow
-    // ==========================
-
-    const navbar = document.querySelector("nav");
-
-    window.addEventListener("scroll", () => {
-
-        if (window.scrollY > 50) {
-
-            navbar.style.boxShadow = "0 5px 15px rgba(0,0,0,.25)";
-
-        } else {
-
-            navbar.style.boxShadow = "none";
-
-        }
-
-    });
-
-
-    // ==========================
-    // Hover Card
-    // ==========================
-
-    document.querySelectorAll(".card").forEach(card => {
-
-        card.addEventListener("mouseenter", () => {
-
-            card.style.transform = "translateY(-8px)";
-
-            card.style.transition = ".3s";
-
-        });
-
-        card.addEventListener("mouseleave", () => {
-
-            card.style.transform = "translateY(0px)";
-
-        });
-
-    });
-
-
-    // ==========================
-    // Efek Gambar
-    // ==========================
-
-    document.querySelectorAll("img").forEach(img => {
-
-        img.addEventListener("mouseenter", () => {
-
-            img.style.transform = "scale(1.03)";
-
-            img.style.transition = ".3s";
-
-        });
-
-        img.addEventListener("mouseleave", () => {
-
-            img.style.transform = "scale(1)";
-
-        });
-
-    });
-
+// Website Desa Bojongmekar
+document.documentElement.classList.add('js');
+const $ = s => document.querySelector(s);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+const tgl = t => t ? new Date(t + 'T00:00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+
+// Animasi muncul
+const pengamat = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('tampil'); pengamat.unobserve(e.target); }
+}), { threshold: 0.05 });
+document.querySelectorAll('.reveal').forEach(e => pengamat.observe(e));
+
+// Navigasi
+const nav = $('#nav'), menu = $('#menu'), tombol = $('#tombolMenu'), atas = $('#keAtas');
+function aturMenu(buka) {
+  menu.classList.toggle('buka', buka); nav.classList.toggle('buka', buka);
+  tombol.setAttribute('aria-expanded', buka);
+}
+tombol.onclick = () => aturMenu(!menu.classList.contains('buka'));
+menu.onclick = e => { if (e.target.tagName === 'A') aturMenu(false); };
+function saatGulir() {
+  nav.classList.toggle('padat', scrollY > 40);
+  atas.hidden = scrollY < 500;
+  let kini = '';
+  document.querySelectorAll('section').forEach(s => { if (s.getBoundingClientRect().top < 150) kini = s.id; });
+  menu.querySelectorAll('a').forEach(a => a.classList.toggle('active', a.hash === '#' + kini));
+}
+addEventListener('scroll', saatGulir, { passive: true }); saatGulir();
+atas.onclick = () => scrollTo({ top: 0 });
+
+// Tab sejarah
+document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
+  document.querySelectorAll('[data-tab]').forEach(x => {
+    x.setAttribute('aria-selected', x === b);
+    document.getElementById(x.dataset.tab).hidden = x !== b;
+  });
 });
+
+// Jendela pop-up
+const modal = $('#modal'), isi = $('#modalIsi');
+function buka(...node) { isi.replaceChildren(...node); modal.showModal(); modal.scrollTop = 0; }
+$('.tutup').onclick = () => modal.close();
+modal.onclick = e => { if (e.target === modal) modal.close(); };
+document.querySelectorAll('[data-zoom]').forEach(b => b.onclick = () => {
+  const img = el('img'); img.src = b.dataset.zoom; img.alt = b.querySelector('img').alt; buka(img);
+});
+
+// Berita (dibaca dari berita.json, diisi lewat admin.html)
+let semua = [], tampil = 6;
+function gambar(b, ikon = 'fa-newspaper') {
+  if (!b.foto) { const k = el('span', 'gambar kosong'); k.innerHTML = `<i class="fa-solid ${ikon}"></i>`; return k; }
+  const i = el('img', 'gambar'); i.src = b.foto; i.alt = b.judul; i.loading = 'lazy'; return i;
+}
+function gambarBerita() {
+  const wadah = $('#daftarBerita');
+  if (!semua.length) return wadah.replaceChildren(el('p', '', 'Belum ada berita.'));
+  wadah.replaceChildren(...semua.slice(0, tampil).map(b => {
+    const k = el('button', 'berita'); k.type = 'button';
+    const t = el('div', 'teks');
+    t.append(el('small', '', tgl(b.tanggal)), el('h3', '', b.judul), el('p', 'ringkas', b.isi));
+    k.append(gambar(b), t);
+    k.onclick = () => {
+      const a = el('div', 'artikel');
+      a.append(el('small', '', tgl(b.tanggal)), el('h2', '', b.judul), el('p', '', b.isi));
+      buka(...(b.foto ? [gambar(b), a] : [a]));
+    };
+    return k;
+  }));
+  $('#lebih').hidden = semua.length <= tampil;
+}
+$('#lebih').onclick = () => { tampil += 6; gambarBerita(); };
+fetch('berita.json', { cache: 'no-store' })
+  .then(r => { if (!r.ok) throw 0; return r.json(); })
+  .then(d => { semua = d.sort((a, b) => (b.tanggal || '').localeCompare(a.tanggal || '')); gambarBerita(); })
+  .catch(() => $('#daftarBerita').replaceChildren(el('p', '', 'Berita belum bisa dimuat.')));
+
+// Potensi desa (dibaca dari potensi.json, diisi lewat admin.html)
+fetch('potensi.json', { cache: 'no-store' })
+  .then(r => { if (!r.ok) throw 0; return r.json(); })
+  .then(data => {
+    const wadah = $('#daftarPotensi');
+    if (!data.length) return wadah.replaceChildren(el('p', '', 'Belum ada data potensi.'));
+    wadah.replaceChildren(...data.map(p => {
+      const k = el('button', 'berita'); k.type = 'button';
+      const t = el('div', 'teks');
+      t.append(el('h3', '', p.judul), el('p', 'ringkas', p.isi));
+      k.append(gambar(p, 'fa-seedling'), t);
+      k.onclick = () => {
+        const a = el('div', 'artikel');
+        a.append(el('h2', '', p.judul), el('p', '', p.isi));
+        buka(...(p.foto ? [gambar(p), a] : [a]));
+      };
+      return k;
+    }));
+  })
+  .catch(() => $('#daftarPotensi').replaceChildren(el('p', '', 'Potensi desa belum bisa dimuat.')));

@@ -1,0 +1,17 @@
+main{max-width:720px;margin:auto;padding:30px 18px}
+.kartu{padding:24px;margin:18px 0}
+label{display:block;font-weight:600;margin-bottom:14px}
+input:not([type=checkbox]),textarea{display:block;width:100%;padding:11px;border:1px solid #bcc7c0;border-radius:10px;font-weight:400}
+.centang{font-weight:400}
+#pratinjau{max-height:240px;border-radius:10px;margin-bottom:14px}
+.aksi{justify-content:flex-start;margin-top:0}
+#status{font-weight:600;position:sticky;top:0;background:#fff8df;border-radius:10px;padding:10px 14px}
+#status:empty{display:none}
+#daftar{list-style:none}
+#daftar li{display:flex;gap:10px;align-items:center;border-bottom:1px solid #e3e8e4;padding:10px 0}
+#daftar span{flex:1}
+#daftar button{padding:6px 12px;border-radius:8px;border:1px solid var(--hijau);background:#fff;cursor:pointer}
+button:disabled{opacity:.5;cursor:wait}
+.pilih{display:flex;gap:10px}
+.pilih .btn{border-color:var(--hijau);background:#fff;color:var(--hijau)}
+.pilih .btn[aria-pressed=true]{background:var(--hijau);color:#fff}

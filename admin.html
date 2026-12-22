@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; style-src 'self'; script-src 'self'">
+<title>Admin Website – Desa Bojongmekar</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<main>
+<h1>Admin Website Desa</h1>
+<p><a href="index.html">← Kembali ke website</a></p>
+<p id="status" role="status"></p>
+
+<form id="masuk" class="kartu">
+  <label>Kunci admin (token GitHub)<input type="password" id="token" required autocomplete="off"></label>
+  <label class="centang"><input type="checkbox" id="ingat"> Ingat di perangkat ini (jangan dipakai di komputer umum)</label>
+  <button class="btn hijau">Masuk</button>
+</form>
+
+<div id="panel" hidden>
+  <div class="pilih"><button type="button" class="btn" data-jenis="berita" aria-pressed="true">Berita</button><button type="button" class="btn" data-jenis="potensi" aria-pressed="false">Potensi Desa</button></div>
+  <form id="form" class="kartu">
+    <h2 id="judulForm">Tulis Berita</h2>
+    <label><span id="labelJudul">Judul</span><input id="judul" required maxlength="150"></label>
+    <label id="barisTanggal">Tanggal<input type="date" id="tanggal" required></label>
+    <label><span id="labelIsi">Isi berita</span><textarea id="isi" rows="9" required></textarea></label>
+    <label>Foto (boleh dikosongkan)<input type="file" id="foto" accept="image/*"></label>
+    <img id="pratinjau" alt="Pratinjau foto" hidden>
+    <div class="aksi"><button class="btn hijau" id="simpan">Terbitkan</button><button type="button" class="btn" id="batal" hidden>Batal ubah</button></div>
+  </form>
+  <div class="kartu"><h2 id="judulDaftar">Daftar Berita</h2><ul id="daftar"></ul></div>
+  <button type="button" class="btn" id="keluar">Keluar</button>
+</div>
+</main>
+<script src="admin.js"></script>
+</body>
+</html>

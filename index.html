@@ -1,455 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Desa Bojongmekar</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desa Bojongmekar – Cipeundeuy, Bandung Barat</title>
+<meta name="description" content="Website Desa Bojongmekar, Kecamatan Cipeundeuy, Kabupaten Bandung Barat.">
+<link rel="icon" href="logokbb.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="style.css">
-
 </head>
-<style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial, sans-serif;
-    scroll-behavior:smooth;
-}
-
-body{
-    background:#f4f7f9;
-    color:#333;
-    line-height:1.7;
-}
-
-/* HEADER */
-header{
-    background:
-    linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
-    url('https://images.unsplash.com/photo-1506744038136-46273834b3fb');
-    background-size:cover;
-    background-position:center;
-    height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    text-align:center;
-    color:white;
-    padding:20px;
-}
-
-header img{
-    width:120px;
-    margin-bottom:15px;
-}
-
-header h1{
-    font-size:55px;
-}
-
-header p{
-    font-size:20px;
-    margin-top:10px;
-}
-
-button{
-    background:#0b6e4f;
-    color:white;
-    border:none;
-    padding:12px 25px;
-    border-radius:30px;
-    margin-top:20px;
-    cursor:pointer;
-}
-
-button:hover{
-    background:#09553d;
-}
-
-/* NAV */
-nav{
-    background:#0b6e4f;
-    padding:15px;
-    text-align:center;
-    position:sticky;
-    top:0;
-    z-index:1000;
-}
-
-nav a{
-    color:white;
-    text-decoration:none;
-    margin:5px 10px;
-    font-weight:bold;
-    display:inline-block;
-}
-
-/* SECTION */
-section{
-    padding:70px 8%;
-}
-
-.section-title{
-    text-align:center;
-    color:#0b6e4f;
-    font-size:32px;
-    margin-bottom:30px;
-}
-
-.section-title::after{
-    content:"";
-    display:block;
-    width:70px;
-    height:4px;
-    background:#0b6e4f;
-    margin:10px auto;
-    border-radius:10px;
-}
-
-/* CARD */
-.card{
-    background:#fff;
-    padding:25px;
-    border-radius:15px;
-    box-shadow:0 5px 15px rgba(0,0,0,.08);
-    margin-bottom:20px;
-}
-
-.card h3{
-    color:#0b6e4f;
-    margin-bottom:10px;
-}
-
-/* GRID */
-.card-container{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:20px;
-}
-
-/* ABOUT */
-.about{
-    display:grid;
-    grid-template-columns:40% 60%;
-    gap:30px;
-    align-items:start;
-}
-
-.about img{
-    width:100%;
-    height:450px;
-    object-fit:cover;
-    border-radius:15px;
-}
-
-/* TABLE */
-table{
-    width:100%;
-    border-collapse:collapse;
-    background:white;
-}
-
-table th{
-    background:#0b6e4f;
-    color:white;
-    padding:12px;
-}
-
-table td{
-    padding:10px;
-    border:1px solid #ddd;
-}
-
-table tr:nth-child(even){
-    background:#f8f8f8;
-}
-
-/* STAT */
-.stats{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-    gap:20px;
-}
-
-.stat-box{
-    background:linear-gradient(135deg,#0b6e4f,#16a34a);
-    color:white;
-    padding:30px;
-    border-radius:15px;
-    text-align:center;
-}
-
-.stat-box h2{
-    font-size:40px;
-}
-
-/* FOOTER */
-footer{
-    background:#0b6e4f;
-    color:white;
-    text-align:center;
-    padding:30px;
-    margin-top:40px;
-}
-
-/* RESPONSIVE */
-@media(max-width:768px){
-    header h1{font-size:35px;}
-    .about{grid-template-columns:1fr;}
-    .about img{height:250px;}
-}
-</style>
-</head>
-
 <body>
-
-<header>
-    <div>
-        <img src="logokbb.png" alt="Logo Desa" style="width:500px; height:auto;">
-        <h1>DESA BOJONGMEKAR</h1>
-        <p>Menuju Desa Maju, Mandiri, dan Sejahtera</p>
-        <button onclick="document.getElementById('profil').scrollIntoView()">Jelajahi Desa</button>
-    </div>
-</header>
-
-<nav>
-    <a href="#profil">Sejarah</a>
-    <a href="#kepala">Kepala Desa</a>
-    <a href="#pemerintahan">Pemerintahan</a>
-    <a href="#struktur">Struktur</a>
-    <a href="#potensi">Potensi</a>
-    <a href="#galeri">Galeri</a>
-    <a href="#berita">Berita</a>
-    <a href="#wilayah">Wilayah</a>
-    <a href="#peta">Peta</a>
-    <a href="#kontak">Kontak</a>
+<nav id="nav">
+<a class="merek" href="#beranda"><img src="logokbb.png" alt="">Desa Bojongmekar</a>
+<button id="tombolMenu" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
+<div id="menu"><a href="#profil">Sejarah</a><a href="#kepala">Kepala Desa</a><a href="#pemerintahan">Pemerintahan</a><a href="#struktur">Struktur</a><a href="#potensi">Potensi</a><a href="#galeri">Galeri</a><a href="#berita">Berita</a><a href="#wilayah">Wilayah</a><a href="#peta">Peta</a><a href="#kontak">Kontak</a></div>
 </nav>
 
-<!-- PROFIL / SEJARAH -->
+<header id="beranda" class="hero">
+<div class="wrap">
+<img src="logokbb.png" alt="Logo Kabupaten Bandung Barat">
+<p class="atas">Kecamatan Cipeundeuy, Kabupaten Bandung Barat</p>
+<h1>Desa Bojongmekar</h1>
+<p>Menuju Desa Maju, Mandiri, dan Sejahtera</p>
+<div class="aksi"><a class="btn emas" href="#profil">Jelajahi Desa</a><a class="btn garis" href="#berita">Berita Terbaru</a></div>
+</div>
+</header>
+
+<div class="wrap">
+<ul class="angka">
+<li><b data-hitung="4">4</b>Dusun</li><li><b data-hitung="12">12</b>RW</li><li><b data-hitung="37">37</b>RT</li><li><b>1979</b>Berdiri</li>
+</ul>
+</div>
+
+<main>
 <section id="profil">
-    <h2 class="section-title">Sejarah Desa Bojongmekar</h2>
-
-    <div class="about">
-        <img src="foto-desa.jpg" alt="Desa Bojongmekar">
-
-        <div class="card">
-
-            <h3>Legenda Desa (Sasakala)</h3>
-
-            <p>
-                Desa Bojongmekar, Kecamatan Cipeundeuy, merupakan salah satu desa yang berada di wilayah barat
-                Kabupaten Bandung Barat. Sejak dahulu hingga sekarang, mayoritas mata pencaharian masyarakatnya
-                adalah bercocok tanam. Pada masa lampau kegiatan pertanian dilakukan dengan peralatan yang sangat
-                sederhana sehingga hasil pertanian hanya berasal dari tanaman yang tumbuh secara alami.
-            </p>
-
-            <p>
-                Memasuki sekitar tahun 1900 hingga sekarang, masyarakat mulai menerapkan cara bercocok tanam yang
-                lebih teratur dengan menanam berbagai jenis tanaman secara mandiri. Hasil pertanian tersebut tidak
-                hanya untuk memenuhi kebutuhan sehari-hari, tetapi juga dapat dijual sehingga menjadi sumber
-                penghasilan bagi masyarakat Desa Bojongmekar.
-            </p>
-
-            <p>
-                Berdasarkan sumber lain, setelah Republik Indonesia merdeka pada tahun 1945, masyarakat Desa
-                Bojongmekar selain bertani juga mulai mengembangkan usaha peternakan. Berbagai hewan ternak seperti
-                domba, kerbau, ayam, dan ternak lainnya dipelihara sebagai penunjang perekonomian keluarga.
-            </p>
-
-            <h3>Terbentuknya Desa Bojongmekar</h3>
-
-            <p>
-                Berdasarkan keterangan beberapa sesepuh Desa Bojongmekar, pada masa pemerintahan Hindia Belanda
-                terdapat seorang tokoh yang berasal dari Jawa Tengah dan melarikan diri ke daerah ini karena
-                menentang pemerintahan kolonial Belanda. Tokoh tersebut bernama <strong>Embah Dalem Bojong Lopang</strong>,
-                putra dari <strong>Embah Dalem Tolo</strong>.
-            </p>
-
-            <p>
-                Setelah menetap di wilayah ini, Embah Dalem Bojong Lopang tidak kembali ke daerah asalnya.
-                Beliau dikenal sebagai sosok yang disegani dan menjadi panutan masyarakat karena keberaniannya
-                melawan penjajah. Atas jasa dan kewibawaannya, masyarakat memberikan gelar
-                <strong>Kanjeng Dalem</strong>, meskipun beliau bukan berasal dari keturunan keraton. Gelar tersebut
-                merupakan bentuk penghormatan masyarakat pada masa itu.
-            </p>
-
-            <p>
-                Setelah wafat, beliau dimakamkan di sebuah tempat yang kemudian dikenal dengan nama
-                <strong>Bojong</strong>. Sejak saat itu, nama Bojong digunakan sebagai nama wilayah sebagai bentuk
-                penghormatan kepada Embah Dalem Bojong Lopang dan tetap dikenal hingga sekarang.
-            </p>
-
-            <p>
-                Desa Bojongmekar merupakan hasil pemekaran dari Desa Nyenang berdasarkan Keputusan Pemerintah
-                Kabupaten Daerah Tingkat II Bandung. Pemekaran dilakukan karena jumlah penduduk dan luas wilayah
-                telah memenuhi persyaratan untuk membentuk desa baru. Desa Bojongmekar resmi berdiri sebagai desa
-                definitif pada tahun <strong>1979</strong>.
-            </p>
-
-            <p>
-                Selanjutnya pada tahun <strong>1984</strong>, Desa Bojongmekar kembali mengalami pemekaran sehingga
-                terbentuk Desa Jatimekar. Nama <strong>"Bojongmekar"</strong> berasal dari kata
-                <strong>"Bojong"</strong>, yang diambil dari nama tokoh Embah Dalem Bojong Lopang, sedangkan kata
-                <strong>"Mekar"</strong> melambangkan lahirnya desa baru sebagai hasil pemekaran wilayah.
-            </p>
-
-            <p>
-                Penamaan Desa Bojongmekar merupakan wujud penghormatan terhadap sejarah dan tokoh pendahulu desa.
-                Filosofi yang terkandung di dalamnya mencerminkan semangat kebersamaan dalam membangun kehidupan
-                masyarakat berdasarkan nilai-nilai Pancasila dan Undang-Undang Dasar Negara Republik Indonesia
-                Tahun 1945. Makna tersebut diwujudkan melalui lima kekuatan jiwa manusia, yaitu
-                <strong>Budi, Cipta, Rasa, Karsa,</strong> dan <strong>Karya</strong>, sebagai landasan dalam
-                mewujudkan kehidupan masyarakat yang maju, harmonis, dan sejahtera.
-            </p>
-
-        </div>
-    </div>
-</section>
-
-<!-- KEPALA DESA -->
-<section id="kepala">
-<h2 class="section-title">Daftar Kepala Desa</h2>
-
-<div class="card">
-<table>
-<tr><th>No</th><th>Nama</th><th>Periode</th><th>Keterangan</th></tr>
-<tr><td>1</td><td>Tia Tohawijaya</td><td>1979-1982</td><td>Definitif</td></tr>
-<tr><td>2</td><td>Fadli</td><td>1982-1986</td><td>PJS</td></tr>
-<tr><td>3</td><td>A. Karimulloh</td><td>1986-1987</td><td>PJS</td></tr>
-<tr><td>4</td><td>Atang Sunandar</td><td>1987-1997</td><td>Definitif</td></tr>
-<tr><td>5</td><td>Ikih Rochani</td><td>1997-2007</td><td>Definitif</td></tr>
-<tr><td>6</td><td>Kusmana Wijaya</td><td>2007-2018</td><td>Definitif</td></tr>
-<tr><td>7</td><td>Euis Puji Astuti</td><td>2018-2019</td><td>PJS</td></tr>
-<tr><td>8</td><td>Caca Sutisna</td><td>2019-Sekarang</td><td>Definitif</td></tr>
-</table>
+<div class="wrap">
+<header class="judul reveal"><h2>Sejarah Desa Bojongmekar</h2><p>Asal-usul dan terbentuknya desa</p></header>
+<div class="about">
+<figure class="reveal"><img src="foto-desa.jpg" alt="Kantor Desa Bojongmekar"><figcaption>Kantor Desa Bojongmekar</figcaption></figure>
+<div class="kisah reveal">
+<div class="tab" role="tablist"><button type="button" role="tab" aria-selected="true" data-tab="sasakala">Legenda (Sasakala)</button><button type="button" role="tab" aria-selected="false" data-tab="terbentuk">Terbentuknya Desa</button></div>
+<div id="sasakala" class="isi"><p>
+Desa Bojongmekar, Kecamatan Cipeundeuy, merupakan salah satu desa yang berada di wilayah barat
+Kabupaten Bandung Barat. Sejak dahulu hingga sekarang, mayoritas mata pencaharian masyarakatnya
+adalah bercocok tanam. Pada masa lampau kegiatan pertanian dilakukan dengan peralatan yang sangat
+sederhana sehingga hasil pertanian hanya berasal dari tanaman yang tumbuh secara alami.
+</p>
+<p>
+Memasuki sekitar tahun 1900 hingga sekarang, masyarakat mulai menerapkan cara bercocok tanam yang
+lebih teratur dengan menanam berbagai jenis tanaman secara mandiri. Hasil pertanian tersebut tidak
+hanya untuk memenuhi kebutuhan sehari-hari, tetapi juga dapat dijual sehingga menjadi sumber
+penghasilan bagi masyarakat Desa Bojongmekar.
+</p>
+<p>
+Berdasarkan sumber lain, setelah Republik Indonesia merdeka pada tahun 1945, masyarakat Desa
+Bojongmekar selain bertani juga mulai mengembangkan usaha peternakan. Berbagai hewan ternak seperti
+domba, kerbau, ayam, dan ternak lainnya dipelihara sebagai penunjang perekonomian keluarga.
+</p></div>
+<div id="terbentuk" class="isi" hidden><p>
+Berdasarkan keterangan beberapa sesepuh Desa Bojongmekar, pada masa pemerintahan Hindia Belanda
+terdapat seorang tokoh yang berasal dari Jawa Tengah dan melarikan diri ke daerah ini karena
+menentang pemerintahan kolonial Belanda. Tokoh tersebut bernama <strong>Embah Dalem Bojong Lopang</strong>,
+putra dari <strong>Embah Dalem Tolo</strong>.
+</p>
+<p>
+Setelah menetap di wilayah ini, Embah Dalem Bojong Lopang tidak kembali ke daerah asalnya.
+Beliau dikenal sebagai sosok yang disegani dan menjadi panutan masyarakat karena keberaniannya
+melawan penjajah. Atas jasa dan kewibawaannya, masyarakat memberikan gelar
+<strong>Kanjeng Dalem</strong>, meskipun beliau bukan berasal dari keturunan keraton. Gelar tersebut
+merupakan bentuk penghormatan masyarakat pada masa itu.
+</p>
+<p>
+Setelah wafat, beliau dimakamkan di sebuah tempat yang kemudian dikenal dengan nama
+<strong>Bojong</strong>. Sejak saat itu, nama Bojong digunakan sebagai nama wilayah sebagai bentuk
+penghormatan kepada Embah Dalem Bojong Lopang dan tetap dikenal hingga sekarang.
+</p>
+<p>
+Desa Bojongmekar merupakan hasil pemekaran dari Desa Nyenang berdasarkan Keputusan Pemerintah
+Kabupaten Daerah Tingkat II Bandung. Pemekaran dilakukan karena jumlah penduduk dan luas wilayah
+telah memenuhi persyaratan untuk membentuk desa baru. Desa Bojongmekar resmi berdiri sebagai desa
+definitif pada tahun <strong>1979</strong>.
+</p>
+<p>
+Selanjutnya pada tahun <strong>1984</strong>, Desa Bojongmekar kembali mengalami pemekaran sehingga
+terbentuk Desa Jatimekar. Nama <strong>"Bojongmekar"</strong> berasal dari kata
+<strong>"Bojong"</strong>, yang diambil dari nama tokoh Embah Dalem Bojong Lopang, sedangkan kata
+<strong>"Mekar"</strong> melambangkan lahirnya desa baru sebagai hasil pemekaran wilayah.
+</p>
+<p>
+Penamaan Desa Bojongmekar merupakan wujud penghormatan terhadap sejarah dan tokoh pendahulu desa.
+Filosofi yang terkandung di dalamnya mencerminkan semangat kebersamaan dalam membangun kehidupan
+masyarakat berdasarkan nilai-nilai Pancasila dan Undang-Undang Dasar Negara Republik Indonesia
+Tahun 1945. Makna tersebut diwujudkan melalui lima kekuatan jiwa manusia, yaitu
+<strong>Budi, Cipta, Rasa, Karsa,</strong> dan <strong>Karya</strong>, sebagai landasan dalam
+mewujudkan kehidupan masyarakat yang maju, harmonis, dan sejahtera.
+</p></div>
+</div></div>
 </div>
 </section>
-
-<!-- PEMERINTAHAN -->
+<section id="kepala" class="alt">
+<div class="wrap">
+<header class="judul reveal"><h2>Daftar Kepala Desa</h2><p>Para pemimpin desa sejak 1979</p></header>
+<ol class="linimasa"><li class="reveal"><span class="periode">1979 – 1982</span><strong>Tia Tohawijaya</strong><span class="tag">Definitif</span></li>
+<li class="reveal"><span class="periode">1982 – 1986</span><strong>Fadli</strong><span class="tag">PJS</span></li>
+<li class="reveal"><span class="periode">1986 – 1987</span><strong>A. Karimulloh</strong><span class="tag">PJS</span></li>
+<li class="reveal"><span class="periode">1987 – 1997</span><strong>Atang Sunandar</strong><span class="tag">Definitif</span></li>
+<li class="reveal"><span class="periode">1997 – 2007</span><strong>Ikih Rochani</strong><span class="tag">Definitif</span></li>
+<li class="reveal"><span class="periode">2007 – 2018</span><strong>Kusmana Wijaya</strong><span class="tag">Definitif</span></li>
+<li class="reveal"><span class="periode">2018 – 2019</span><strong>Euis Tuti Yuliawati</strong><span class="tag">PJS</span></li>
+<li class="reveal kini"><span class="periode">2019 – Sekarang</span><strong>Caca Sutisna</strong><span class="tag">Definitif</span></li>
+</ol>
+</div>
+</section>
 <section id="pemerintahan">
-<h2 class="section-title">Pemerintahan Desa</h2>
-
-<div class="card-container">
-<div class="card"><h3>Kepala Desa</h3><p>Caca Sutisna</p></div>
-<div class="card"><h3>Sekretaris</h3><p>Tita Koswara</p></div>
-<div class="card"><h3>Kasi Pemerintahan</h3><p>Rica Muharam</p></div>
-<div class="card"><h3>Kasi Pelayanan</h3><p>Ridwan Anwar</p></div>
-<div class="card"><h3>Kasi Kesejahteraan</h3><p>Yogi Komaruloh</p></div>
-<div class="card"><h3>Kaur Umum</h3><p>Roni Setiawan</p></div>
-<div class="card"><h3>Kaur Keuangan</h3><p>Asep Andri Suteresna</p></div>
-<div class="card"><h3>Kaur Perencanaan</h3><p>Ende Ira Supartika</p></div>
-<div class="card"><h3>Kepala Dusun I</h3><p>Dodi Wahyudi</p></div>
-<div class="card"><h3>Kepala Dusun II</h3><p>Yunus Samsul</p></div>
-<div class="card"><h3>Kepala Dusun III</h3><p>Aji Romansyah</p></div>
-<div class="card"><h3>Kepala Dusun IV</h3><p>Siti Marisa Nurlatifah</p></div>
+<div class="wrap">
+<header class="judul reveal"><h2>Pemerintahan Desa</h2><p>Perangkat desa yang melayani warga</p></header>
+<div class="grid rapat"><article class="orang reveal"><span class="inisial" aria-hidden="true">CS</span><div><h3>Kepala Desa</h3><p>Caca Sutisna</p></div></article>
+<article class="orang reveal"><span class="inisial" aria-hidden="true">TK</span><div><h3>Sekretaris</h3><p>Tita Koswara</p></div></article>
+<article class="orang reveal"><span class="inisial" aria-hidden="true">RM</span><div><h3>Kasi Pemerintahan</h3><p>Rica Muharam</p></div></article>
+<article class="orang reveal"><span class="inisial" aria-hidden="true">RA</span><div><h3>Kasi Pelayanan</h3><p>Ridwan Anwar</p></div></article>
+<article class="orang reveal"><span class="inisial" aria-hidden="true">YK</span><div><h3>Kasi Kesejahteraan</h3><p>Yogi Komaruloh</p></div></article>
+<article class="orang reveal"><span class="inisial" aria-hidden="true">RS</span><div><h3>Kaur Umum</h3><p>Roni Setiawan</p></div></article>
+<article class="orang reveal"><span class="inisial" aria-hidden="true">AA</span><div><h3>Kaur Keuangan</h3><p>Asep Andri Sutresna</p></div></article>
+<article class="orang reveal"><span class="inisial" aria-hidden="true">EI</span><div><h3>Kaur Perencanaan</h3><p>Ende Ira Supartika</p></div></article>
+<article class="orang reveal"><span class="inisial" aria-hidden="true">DW</span><div><h3>Kepala Dusun I</h3><p>Dodi Wahyudi</p></div></article>
+<article class="orang reveal"><span class="inisial" aria-hidden="true">YS</span><div><h3>Kepala Dusun II</h3><p>Yunus Samsul</p></div></article>
+<article class="orang reveal"><span class="inisial" aria-hidden="true">AR</span><div><h3>Kepala Dusun III</h3><p>Aji Romansyah</p></div></article>
+<article class="orang reveal"><span class="inisial" aria-hidden="true">SM</span><div><h3>Kepala Dusun IV</h3><p>Siti Marisa Nurlatifah</p></div></article>
+</div>
 </div>
 </section>
-
-<!-- STRUKTUR -->
-<section id="struktur">
-<h2 class="section-title">Struktur Organisasi</h2>
-<div class="card">
-<img src="struktur.jpg" style="width:100%;border-radius:10px;">
+<section id="struktur" class="alt">
+<div class="wrap">
+<header class="judul reveal"><h2>Struktur Organisasi</h2><p>Klik gambar untuk memperbesar</p></header>
+<button type="button" class="bingkai reveal" data-zoom="struktur.jpg"><img src="struktur.jpg" alt="Bagan struktur organisasi Pemerintah Desa Bojongmekar" loading="lazy"></button>
 </div>
 </section>
-
-<!-- POTENSI -->
 <section id="potensi">
-<h2 class="section-title">Potensi Desa</h2>
-<div class="card-container">
-<div class="card"><h3>Pertanian</h3><p>Sektor utama masyarakat.</p></div>
-<div class="card"><h3>Peternakan</h3><p>Domba, sapi, ayam.</p></div>
-<div class="card"><h3>UMKM</h3><p>Produk lokal desa.</p></div>
-<div class="card"><h3>Pariwisata</h3><p>Junghil.</p></div>
+<div class="wrap">
+<header class="judul reveal"><h2>Potensi Desa</h2><p>Sumber penghidupan dan daya tarik desa</p></header>
+<div id="daftarPotensi" class="grid" aria-live="polite"><p>Memuat potensi desa…</p></div>
 </div>
 </section>
-
-<!-- GALERI -->
-<section id="galeri">
-<h2 class="section-title">Galeri Desa</h2>
-<div class="card-container">
-<div class="card"><img src="galeri1.jpg" style="width:100%;border-radius:10px;"></div>
-<div class="card"><img src="galeri2.jpg" style="width:100%;border-radius:10px;"></div>
-<div class="card"><img src="galeri3.jpg" style="width:100%;border-radius:10px;"></div>
+<section id="galeri" class="alt">
+<div class="wrap">
+<header class="judul reveal"><h2>Galeri Desa</h2><p>Dokumentasi kegiatan</p></header>
+<div class="galeri"><button type="button" class="foto reveal" data-zoom="galeri1.jpg"><img src="galeri1.jpg" alt="Rapat Pleno BPD" loading="lazy"><span>Rapat Pleno BPD</span></button><button type="button" class="foto reveal" data-zoom="galeri2.jpg"><img src="galeri2.jpg" alt="Pemilihan Anggota BPD" loading="lazy"><span>Pemilihan Anggota BPD</span></button><button type="button" class="foto reveal" data-zoom="galeri3.jpg"><img src="galeri3.jpg" alt="Penyaluran BLT Dana Desa" loading="lazy"><span>Penyaluran BLT Dana Desa</span></button></div>
 </div>
 </section>
-
-<!-- BERITA -->
 <section id="berita">
-<h2 class="section-title">Berita Desa</h2>
-<div class="card-container">
-<div class="card"><h3>Pembangunan Jalan</h3><p>Perbaikan infrastruktur desa.</p></div>
-<div class="card"><h3>Gotong Royong</h3><p>Kegiatan masyarakat desa.</p></div>
-<div class="card"><h3>Musyawarah Desa</h3><p>Perencanaan pembangunan.</p></div>
+<div class="wrap">
+<header class="judul reveal"><h2>Berita Desa</h2><p>Kabar dan kegiatan terbaru</p></header>
+<div id="daftarBerita" class="grid" aria-live="polite"><p>Memuat berita…</p></div>
+<div class="tengah"><button type="button" id="lebih" class="btn hijau" hidden>Lihat berita lainnya</button></div>
 </div>
 </section>
-
-<!-- WILAYAH -->
-<section id="wilayah">
-<h2 class="section-title">Wilayah Administrasi</h2>
-<div class="card">
-<table>
-<tr><th>Jenis</th><th>Jumlah</th></tr>
-<tr><td>Dusun</td><td>4</td></tr>
-<tr><td>RW</td><td>12</td></tr>
-<tr><td>RT</td><td>37</td></tr>
-</table>
+<section id="wilayah" class="alt">
+<div class="wrap">
+<header class="judul reveal"><h2>Wilayah Administrasi</h2><p>Pembagian wilayah desa</p></header>
+<div class="kartu reveal sempit"><table><tr><th>Jenis</th><th>Jumlah</th></tr><tr><td>Dusun</td><td>4</td></tr><tr><td>RW</td><td>12</td></tr><tr><td>RT</td><td>37</td></tr></table></div>
 </div>
 </section>
-
-<!-- PETA -->
 <section id="peta">
-<h2 class="section-title">Peta Desa</h2>
-<div class="card">
-<img src="PETA DESA BOJONGMEKAR.jpg"
-width="100%"></iframe>
+<div class="wrap">
+<header class="judul reveal"><h2>Peta Desa</h2><p>Klik peta untuk memperbesar</p></header>
+<button type="button" class="bingkai reveal" data-zoom="PETA DESA BOJONGMEKAR.jpg"><img src="PETA DESA BOJONGMEKAR.jpg" alt="Peta wilayah Desa Bojongmekar" loading="lazy"></button>
 </div>
 </section>
-
-
-<!-- KONTAK -->
-<section id="kontak">
-    <h2 class="section-title">Kontak Desa</h2>
-
-    <div class="card" style="text-align:center;">
-        <h3>Kantor Desa Bojongmekar</h3>
-
-        <p>
-            <i class="fa-solid fa-envelope"></i>
-            <a href="mailto:desabojongmekarkbb@gmail.com">
-                desabojongmekarkbb@gmail.com
-            </a>
-        </p>
-
-        <p>
-            <i class="fa-solid fa-phone"></i>
-            <a href="tel:+62220000000">
-                (022) 0000000
-            </a>
-        </p>
-
-        <p>
-            <i class="fa-brands fa-instagram"></i>
-            <a href="https://www.instagram.com/desabojongmekar/"
-               target="_blank"
-               rel="noopener noreferrer">
-                @desabojongmekar
-            </a>
-        </p>
-
-        <p>
-            <i class="fa-solid fa-location-dot"></i>
-            Kabupaten Bandung Barat, Jawa Barat
-        </p>
-    </div>
+<section id="kontak" class="alt">
+<div class="wrap">
+<header class="judul reveal"><h2>Kontak Desa</h2><p>Kantor Desa Bojongmekar</p></header>
+<div class="kartu kontak reveal sempit"><p>
+<i class="fa-solid fa-envelope"></i>
+<a href="mailto:desabojongmekarkbb@gmail.com">
+desabojongmekarkbb@gmail.com
+</a>
+</p>
+<p>
+<i class="fa-solid fa-phone"></i>
+<a href="tel:+62220000000">
+(022) 0000000
+</a>
+</p>
+<p>
+<i class="fa-brands fa-instagram"></i>
+<a href="https://www.instagram.com/desabojongmekar/"
+target="_blank"
+rel="noopener noreferrer">
+@desabojongmekar
+</a>
+</p>
+<p>
+<i class="fa-solid fa-location-dot"></i>
+Jln Raya Cipeundeuy-Rajamandala KM3 RT 03 RW 05 Desa Bojongmekar, Cipeundeuy, Kabupaten Bandung Barat, Jawa Barat
+</p></div>
+</div>
 </section>
+</main>
 
 <footer>
-    <p>©  Desa Bojongmekar</p>
-    <p>Melayani Dengan Sepenuh Hati</p>
+<p>Kabupaten Bandung Barat, Jawa Barat</p>
+<p>© Desa Bojongmekar</p>
+<p>Melayani Dengan Sepenuh Hati</p>
+<a href="admin.html">Masuk Admin</a>
 </footer>
 
+<dialog id="modal"><button type="button" class="tutup" aria-label="Tutup">×</button><div id="modalIsi"></div></dialog>
+<button type="button" id="keAtas" aria-label="Kembali ke atas" hidden>↑</button>
 <script src="script.js"></script>
-
 </body>
 </html>
